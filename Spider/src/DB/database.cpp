@@ -48,18 +48,37 @@ Database& Database::getInstance(const std::string& userName, const std::string& 
 
 void Database::createTable()
 {
-	tx->exec_prepared("create_table_links");
-	tx->exec_prepared("create_table_words");
-	tx->exec_prepared("create_table_frequencies");
-	tx->commit();
+	try
+	{
+		pqxx::work tx{ *conn };
+		tx.exec_prepared("create_table_links");
+		tx.exec_prepared("create_table_words");
+		tx.exec_prepared("create_table_frequencies");
+		tx.commit();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "\n\t" << __FILE__ << ", line: " << __LINE__;
+		std::string except = ex.what();
+		std::cout << "\n" << except;
+	}
 }
 
 void Database::deleteTable()
 {
-	tx->exec_prepared("delete_table_frequencies");
-	tx->exec_prepared("delete_table_words");
-	tx->exec_prepared("delete_table_links");
-	tx->commit();
+	try
+	{
+		pqxx::work tx{ *conn };
+		tx.exec_prepared("delete_table_frequencies");
+		tx.exec_prepared("delete_table_words");
+		tx.exec_prepared("delete_table_links");
+		tx.commit();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "\n\t" << __FILE__ << ", line: " << __LINE__;
+		std::string except = ex.what();
+		std::cout << "\n" << except;
+	}
+	
 }
 
 void Database::word_add(const std::string newWord) {

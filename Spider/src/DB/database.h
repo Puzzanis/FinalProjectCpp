@@ -17,7 +17,7 @@ private:
 	std::string dbName_{};
 	std::string host_{};
 	std::string port_{};
-	pqxx::work* tx;
+	//pqxx::work* tx;
 	std::unique_ptr <pqxx::connection> conn;
 	std::mutex mtx; // добавляем мьютекс
 

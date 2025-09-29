@@ -102,7 +102,6 @@ void recursiveMultiTreadIndexator(Database& DB, int Depth, std::set<std::string>
 	if (0 == Depth) return;
 	// Определим количество логических процессоров
 	int threads_num = std::thread::hardware_concurrency();
-	//threads_num = inLinkSet.size() > 100 ? 100 : inLinkSet.size();
 	std::cout << "\nNumber of treads: " << threads_num << std::endl;
 
 	std::cout << "\n\t Current recursion level: " << Depth << std::endl;
@@ -129,7 +128,7 @@ void recursiveMultiTreadIndexator(Database& DB, int Depth, std::set<std::string>
 				// Получим ссылки, найденные на конкретной странице
 				std::set<std::string> result = indexator(DB, newLink);
 
-				// Добавим результы в вектор, в который все потоки складывают свои данные (что с разделением ресурсов)
+				// Добавим результы в вектор, в который все потоки складывают свои данные
 				// Защитим доступ к outLinksVector с помощью мьютекса
 				std::lock_guard<std::mutex> lock(vectorMutex);
 				outLinksVector.push_back(result);
